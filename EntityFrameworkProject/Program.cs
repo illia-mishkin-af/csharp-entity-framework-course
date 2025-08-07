@@ -1,7 +1,5 @@
-﻿// See https://aka.ms/new-console-template for more information
-
-
-using EntityFrameworkProject;
+﻿using EntityFrameworkProject;
+using EntityFrameworkProject.Course;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 
@@ -20,34 +18,22 @@ using var context = new PlutoContext(options);
 
 Console.WriteLine("Hello World!");
 
-public class Course
+context.Authors.Add(new Author
 {
-    public int Id { get; set; }
-    public string Title { get; set; }
-    public string Description { get; set; }
-    public CourseLevel Level { get; set; }
-    public float FullPrice { get; set; }
-    public Author Author { get; set; }
-    public IList<Tag> Tags { get; set; }
-}
+    Name = "John Doe",
+    Courses = new List<Course>
+    {
+        new Course
+        {
+            Title = "Introduction to C#",
+            Level = CourseLevel.Beginner,
+            Tags = new List<Tag>
+            {
+                new Tag { Name = "C#" },
+                new Tag { Name = "Programming" }
+            }
+        }
+    }
+});
 
-public class Author
-{
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public IList<Course> Courses { get; set; }
-}
-
-public class Tag
-{
-    public int Id { get; set; }
-    public string Name { get; set; }
-    public IList<Course> Courses { get; set; }
-}
-
-public enum CourseLevel
-{
-    Beginner,
-    Intermediate,
-    Advanced
-}
+Console.WriteLine(context.Authors);

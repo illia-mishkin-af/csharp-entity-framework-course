@@ -16,7 +16,22 @@ namespace EntityFrameworkProject.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.8");
 
-            modelBuilder.Entity("Author", b =>
+            modelBuilder.Entity("CourseTag", b =>
+                {
+                    b.Property<int>("CoursesId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TagsId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("CoursesId", "TagsId");
+
+                    b.HasIndex("TagsId");
+
+                    b.ToTable("CourseTag");
+                });
+
+            modelBuilder.Entity("EntityFrameworkProject.Course.Author", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -31,13 +46,31 @@ namespace EntityFrameworkProject.Migrations
                     b.ToTable("Authors");
                 });
 
-            modelBuilder.Entity("Course", b =>
+            modelBuilder.Entity("EntityFrameworkProject.Course.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("EntityFrameworkProject.Course.Course", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("AuthorId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CategoryId")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("Description")
@@ -58,25 +91,12 @@ namespace EntityFrameworkProject.Migrations
 
                     b.HasIndex("AuthorId");
 
+                    b.HasIndex("CategoryId");
+
                     b.ToTable("Courses");
                 });
 
-            modelBuilder.Entity("CourseTag", b =>
-                {
-                    b.Property<int>("CoursesId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("TagsId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("CoursesId", "TagsId");
-
-                    b.HasIndex("TagsId");
-
-                    b.ToTable("CourseTag");
-                });
-
-            modelBuilder.Entity("Tag", b =>
+            modelBuilder.Entity("EntityFrameworkProject.Course.Tag", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -91,33 +111,41 @@ namespace EntityFrameworkProject.Migrations
                     b.ToTable("Tags");
                 });
 
-            modelBuilder.Entity("Course", b =>
-                {
-                    b.HasOne("Author", "Author")
-                        .WithMany("Courses")
-                        .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Author");
-                });
-
             modelBuilder.Entity("CourseTag", b =>
                 {
-                    b.HasOne("Course", null)
+                    b.HasOne("EntityFrameworkProject.Course.Course", null)
                         .WithMany()
                         .HasForeignKey("CoursesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Tag", null)
+                    b.HasOne("EntityFrameworkProject.Course.Tag", null)
                         .WithMany()
                         .HasForeignKey("TagsId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Author", b =>
+            modelBuilder.Entity("EntityFrameworkProject.Course.Course", b =>
+                {
+                    b.HasOne("EntityFrameworkProject.Course.Author", "Author")
+                        .WithMany("Courses")
+                        .HasForeignKey("AuthorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("EntityFrameworkProject.Course.Category", "Category")
+                        .WithMany()
+                        .HasForeignKey("CategoryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Author");
+
+                    b.Navigation("Category");
+                });
+
+            modelBuilder.Entity("EntityFrameworkProject.Course.Author", b =>
                 {
                     b.Navigation("Courses");
                 });
