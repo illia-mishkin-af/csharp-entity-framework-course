@@ -1,0 +1,7 @@
+﻿services:
+  entityframeworkproject:
+    image: entityframeworkproject
+    build:
+      context: .
+      dockerfile: EntityFrameworkProject/Dockerfile
+
