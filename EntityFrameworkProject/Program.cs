@@ -25,7 +25,7 @@ context.Authors.Add(new Author
     {
         new Course
         {
-            Title = "Introduction to C#",
+            Name = "Introduction to C#",
             Level = CourseLevel.Beginner,
             Tags = new List<Tag>
             {
