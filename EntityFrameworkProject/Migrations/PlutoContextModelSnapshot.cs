@@ -47,21 +47,6 @@ namespace EntityFrameworkProject.Migrations
                     b.ToTable("Authors");
                 });
 
-            modelBuilder.Entity("EntityFrameworkProject.Course.Category", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Categories");
-                });
-
             modelBuilder.Entity("EntityFrameworkProject.Course.Course", b =>
                 {
                     b.Property<int>("Id")
@@ -69,9 +54,6 @@ namespace EntityFrameworkProject.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("AuthorId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("CategoryId")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime?>("DatePublished")
@@ -94,8 +76,6 @@ namespace EntityFrameworkProject.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AuthorId");
-
-                    b.HasIndex("CategoryId");
 
                     b.ToTable("Courses");
                 });
@@ -138,15 +118,7 @@ namespace EntityFrameworkProject.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("EntityFrameworkProject.Course.Category", "Category")
-                        .WithMany()
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.Navigation("Author");
-
-                    b.Navigation("Category");
                 });
 
             modelBuilder.Entity("EntityFrameworkProject.Course.Author", b =>
