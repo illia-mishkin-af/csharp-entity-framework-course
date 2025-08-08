@@ -7,6 +7,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution 
 		compose.yaml = compose.yaml
 	EndProjectSection
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VideoGame", "VideoGame\VideoGame.csproj", "{5E3A9711-DBDD-408F-A93E-DB698B1051D2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -17,5 +19,9 @@ Global
 		{4AF22CAA-A45D-425C-86A8-B8397D7DA4D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4AF22CAA-A45D-425C-86A8-B8397D7DA4D8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4AF22CAA-A45D-425C-86A8-B8397D7DA4D8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5E3A9711-DBDD-408F-A93E-DB698B1051D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5E3A9711-DBDD-408F-A93E-DB698B1051D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5E3A9711-DBDD-408F-A93E-DB698B1051D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5E3A9711-DBDD-408F-A93E-DB698B1051D2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
