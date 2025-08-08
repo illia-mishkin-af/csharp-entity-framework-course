@@ -29,7 +29,7 @@ namespace EntityFrameworkProject.Migrations
 
                     b.HasIndex("TagsId");
 
-                    b.ToTable("CourseTag", (string)null);
+                    b.ToTable("CourseTag");
                 });
 
             modelBuilder.Entity("EntityFrameworkProject.Course.Author", b =>
@@ -44,7 +44,7 @@ namespace EntityFrameworkProject.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Authors", (string)null);
+                    b.ToTable("Authors");
                 });
 
             modelBuilder.Entity("EntityFrameworkProject.Course.Course", b =>
@@ -61,6 +61,7 @@ namespace EntityFrameworkProject.Migrations
 
                     b.Property<string>("Description")
                         .IsRequired()
+                        .HasMaxLength(2000)
                         .HasColumnType("TEXT");
 
                     b.Property<float>("FullPrice")
@@ -71,13 +72,14 @@ namespace EntityFrameworkProject.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
+                        .HasMaxLength(255)
                         .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
                     b.HasIndex("AuthorId");
 
-                    b.ToTable("Courses", (string)null);
+                    b.ToTable("Courses");
                 });
 
             modelBuilder.Entity("EntityFrameworkProject.Course.Tag", b =>
@@ -92,7 +94,7 @@ namespace EntityFrameworkProject.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Tags", (string)null);
+                    b.ToTable("Tags");
                 });
 
             modelBuilder.Entity("CourseTag", b =>
