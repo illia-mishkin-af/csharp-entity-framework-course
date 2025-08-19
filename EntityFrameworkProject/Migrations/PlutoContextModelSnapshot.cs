@@ -17,19 +17,19 @@ namespace EntityFrameworkProject.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "9.0.8");
 
-            modelBuilder.Entity("CourseTag", b =>
+            modelBuilder.Entity("CourseTags", b =>
                 {
-                    b.Property<int>("CoursesId")
+                    b.Property<int>("CourseId")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("TagsId")
+                    b.Property<int>("TagId")
                         .HasColumnType("INTEGER");
 
-                    b.HasKey("CoursesId", "TagsId");
+                    b.HasKey("CourseId", "TagId");
 
-                    b.HasIndex("TagsId");
+                    b.HasIndex("TagId");
 
-                    b.ToTable("CourseTag");
+                    b.ToTable("CourseTags");
                 });
 
             modelBuilder.Entity("EntityFrameworkProject.Course.Author", b =>
@@ -97,17 +97,17 @@ namespace EntityFrameworkProject.Migrations
                     b.ToTable("Tags");
                 });
 
-            modelBuilder.Entity("CourseTag", b =>
+            modelBuilder.Entity("CourseTags", b =>
                 {
                     b.HasOne("EntityFrameworkProject.Course.Course", null)
                         .WithMany()
-                        .HasForeignKey("CoursesId")
+                        .HasForeignKey("CourseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.HasOne("EntityFrameworkProject.Course.Tag", null)
                         .WithMany()
-                        .HasForeignKey("TagsId")
+                        .HasForeignKey("TagId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
@@ -117,7 +117,7 @@ namespace EntityFrameworkProject.Migrations
                     b.HasOne("EntityFrameworkProject.Course.Author", "Author")
                         .WithMany("Courses")
                         .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Author");

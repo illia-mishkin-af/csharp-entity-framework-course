@@ -1,4 +1,5 @@
 using EntityFrameworkProject.Course;
+using EntityFrameworkProject.EntityConfigurations;
 using Microsoft.EntityFrameworkCore;
 
 namespace EntityFrameworkProject;
@@ -16,8 +17,8 @@ public class PlutoContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        // modelBuilder.Entity<Course.Course>()
-        //     .Property(c => c.Description)
-        //     .IsRequired(false);
+        modelBuilder.ApplyConfiguration(new CourseConfiguration());
+
+        base.OnModelCreating(modelBuilder);
     }
 }

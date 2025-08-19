@@ -22,7 +22,6 @@ public class Course
 
     public float FullPrice { get; set; }
 
-    [ForeignKey("Author")]
     public int AuthorId { get; set; }
     
     public Author Author { get; set; }

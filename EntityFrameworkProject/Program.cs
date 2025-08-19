@@ -18,22 +18,6 @@ using var context = new PlutoContext(options);
 
 Console.WriteLine("Hello World!");
 
-context.Authors.Add(new Author
-{
-    Name = "John Doe",
-    Courses = new List<Course>
-    {
-        new Course
-        {
-            Name = "Introduction to C#",
-            Level = CourseLevel.Beginner,
-            Tags = new List<Tag>
-            {
-                new Tag { Name = "C#" },
-                new Tag { Name = "Programming" }
-            }
-        }
-    }
-});
+Console.WriteLine(nameof(CourseLevel.Advanced));
 
 Console.WriteLine(context.Authors);
