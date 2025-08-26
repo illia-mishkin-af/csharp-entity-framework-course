@@ -16,8 +16,16 @@ var options = new DbContextOptionsBuilder<PlutoContext>()
 
 using var context = new PlutoContext(options);
 
-Console.WriteLine("Hello World!");
+var query =
+    from author in context.Authors
+    from course in context.Courses
+    select new
+    {
+        AuthorName = author.Name,
+        CourseName = course.Name
+    };
 
-Console.WriteLine(nameof(CourseLevel.Advanced));
-
-Console.WriteLine(context.Authors);
+foreach (var item in query)
+{
+    Console.WriteLine($"{item.AuthorName} - {item.CourseName}");
+}
