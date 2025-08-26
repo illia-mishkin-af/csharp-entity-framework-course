@@ -45,6 +45,13 @@ namespace EntityFrameworkProject.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Authors");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "John Doe"
+                        });
                 });
 
             modelBuilder.Entity("EntityFrameworkProject.Course.Course", b =>
@@ -80,6 +87,28 @@ namespace EntityFrameworkProject.Migrations
                     b.HasIndex("AuthorId");
 
                     b.ToTable("Courses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            AuthorId = 1,
+                            DatePublished = new DateTime(2023, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Description for C# Basics",
+                            FullPrice = 49f,
+                            Level = 0,
+                            Name = "C# Basics"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            AuthorId = 1,
+                            DatePublished = new DateTime(2023, 3, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Description = "Description for C# Intermediate",
+                            FullPrice = 99f,
+                            Level = 1,
+                            Name = "C# Intermediate"
+                        });
                 });
 
             modelBuilder.Entity("EntityFrameworkProject.Course.Tag", b =>
